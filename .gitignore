@@ -7,6 +7,7 @@ DerivedData/
 *.zip
 
 dist/
+*.app/
 
 # Editor/copilot workspace files
 .github/
