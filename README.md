@@ -2,6 +2,10 @@
 
 Native macOS SwiftUI controller for the GhostLock TV project.
 
+## Screenshot
+
+![GhostLockMac application](Screenshot/Screenshot%202026-12-26%20at%2004.26.18.png)
+
 ## Features
 
 - Automatically discovers USB and network ADB devices every few seconds
