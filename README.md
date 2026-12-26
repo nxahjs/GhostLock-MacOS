@@ -38,3 +38,4 @@ The app resolves its parent project automatically from source layout. For a pack
 
 - **CyberMeowfia / NebuSec** — original IonStack exploit and CVE-2026-43499 work
 - **nxahjs** — GhostLockMac macOS application
+- [r0rt1z2/GhostLock](https://github.com/r0rt1z2/ghostlock) — GhostLock project contribution
