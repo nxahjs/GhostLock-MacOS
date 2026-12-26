@@ -8,6 +8,7 @@ struct ContentView: View {
     @FocusState private var terminalFocused: Bool
     @State private var showingFileImporter = false
     @State private var showingAddDevice = false
+    @State private var showingRemote = false
     @State private var manualIPAddress = ""
 
     var body: some View {
@@ -162,6 +163,13 @@ struct ContentView: View {
                     adb.setDeveloperSettings()
                 }
                 .disabled(adb.selectedSerial.isEmpty)
+
+                Button {
+                    showingRemote = true
+                } label: {
+                    Label("Remote", systemImage: "appletvremote.gen4")
+                }
+                .disabled(adb.selectedSerial.isEmpty)
             }
 
             HStack {
@@ -187,6 +195,10 @@ struct ContentView: View {
             }
         }
         .padding(14)
+        .popover(isPresented: $showingRemote, arrowEdge: .top) {
+            fireTVRemote
+                .padding(16)
+        }
     }
 
     private var terminal: some View {
@@ -262,6 +274,50 @@ struct ContentView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
         }
+    }
+
+    private var fireTVRemote: some View {
+        VStack(spacing: 12) {
+            Text("Fire TV Remote")
+                .font(.headline)
+
+            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                GridRow {
+                    remoteButton("arrow.uturn.backward", key: 4)
+                    remoteButton("chevron.up", key: 19)
+                    remoteButton("house", key: 3)
+                }
+                GridRow {
+                    remoteButton("chevron.left", key: 21)
+                    remoteButton("circle.fill", key: 23)
+                    remoteButton("chevron.right", key: 22)
+                }
+                GridRow {
+                    remoteButton("line.3.horizontal", key: 82)
+                    remoteButton("chevron.down", key: 20)
+                    remoteButton("playpause.fill", key: 85)
+                }
+            }
+
+            HStack(spacing: 12) {
+                remoteButton("speaker.minus", key: 25)
+                remoteButton("speaker.plus", key: 24)
+                remoteButton("microphone", key: 231)
+            }
+        }
+        .frame(width: 220)
+    }
+
+    private func remoteButton(_ symbol: String, key: Int) -> some View {
+        Button {
+            adb.sendKey(key)
+        } label: {
+            Image(systemName: symbol)
+                .font(.system(size: 18, weight: .semibold))
+                .frame(width: 52, height: 52)
+        }
+        .buttonStyle(.bordered)
+        .clipShape(Circle())
     }
 
     private func submitTerminalInput() {

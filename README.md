@@ -17,6 +17,7 @@ Native macOS SwiftUI controller for the GhostLock TV project.
 - Sideloads APK files with `adb install -r`
 - Runs arbitrary ADB shell commands
 - Applies common developer settings
+- Includes an on-screen Fire TV remote with D-pad, Back, Home, Menu, playback, volume, and voice controls
 
 ## Run
 

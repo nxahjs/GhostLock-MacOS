@@ -260,6 +260,11 @@ final class ADBService: ObservableObject {
         isShellRunning = false
     }
 
+    func sendKey(_ keyCode: Int) {
+        guard let adb = adbPath(), !selectedSerial.isEmpty else { return }
+        _ = runExecutable(adb, ["-s", selectedSerial, "shell", "input", "keyevent", String(keyCode)])
+    }
+
     func setDeveloperSettings() {
         let commands = [
             "settings put global adb_enabled 1",
