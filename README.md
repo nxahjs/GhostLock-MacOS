@@ -33,3 +33,8 @@ swift run
 ## Bundled-resource behavior
 
 The app resolves its parent project automatically from source layout. For a packaged app, place the GhostLock distribution inside the parent folder and update `ADBService` to point to copied resources inside the app bundle.
+
+## Credits
+
+- **CyberMeowfia / NebuSec** — original IonStack exploit and CVE-2026-43499 work
+- **nxahjs** — GhostLockMac macOS application
